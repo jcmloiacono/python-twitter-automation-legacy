@@ -6,8 +6,6 @@ import getpass
 import io
 import os
 import time
-from selenium import webdriver
-from selenium.webdriver.common.keys import Keys
 
 
 def main():
@@ -16,6 +14,9 @@ def main():
     args = parser.parse_args()
     if not args.enable_legacy_automation:
         parser.error("Legacy automation is disabled; it can post public replies.")
+    from selenium import webdriver
+    from selenium.webdriver.common.keys import Keys
+
     email = input("Twitter username or email: ")
     pswd = getpass.getpass("Twitter password: ")
     options=webdriver.ChromeOptions()
